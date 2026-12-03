@@ -344,6 +344,9 @@ if (simpleChatPage && !document.querySelector("#chatList")) {
     const chatInput = document.querySelector("#chat-input");
     const chatMessages = document.querySelector("#chat-messages");
     const searchInput = document.querySelector("#chat-search-input");
+    const chatMain = document.querySelector("#chat-main");
+    const chatList = document.querySelector("#chat-list");
+    const emptyState = document.querySelector("#chat-empty");
     const chatMainAvatar = document.querySelector("#chat-main-avatar");
     const chatMainName = document.querySelector("#chat-main-name");
     const chatMainStatus = document.querySelector("#chat-main-status");
@@ -379,11 +382,15 @@ if (simpleChatPage && !document.querySelector("#chatList")) {
         }
     };
 
-    let activeChatId = "support";
+    let activeChatId = null;
 
     function renderChat(chatId) {
         const chat = chats[chatId];
+        if (!chat) return;
+
         activeChatId = chatId;
+        chatMain.hidden = false;
+        chatMain.setAttribute("aria-hidden", "false");
         chatMainAvatar.textContent = chat.avatar;
         chatMainName.textContent = chat.name;
         chatMainStatus.textContent = chat.status;
@@ -450,10 +457,21 @@ if (simpleChatPage && !document.querySelector("#chatList")) {
             document.querySelector(".chat-tab[aria-selected='true']")?.setAttribute("aria-selected", "false");
             tab.classList.add("active");
             tab.setAttribute("aria-selected", "true");
+
+            const isRequestsTab = tab.dataset.tab === "requests";
+            document.querySelectorAll(".chat-contact").forEach((contact) => {
+                contact.hidden = isRequestsTab;
+            });
+            emptyState.hidden = !isRequestsTab;
+            chatList.classList.toggle("is-empty", isRequestsTab);
+            if (isRequestsTab) {
+                chatMain.hidden = true;
+                chatMain.setAttribute("aria-hidden", "true");
+                document.querySelector(".chat-contact.active")?.classList.remove("active");
+            }
         });
     });
 
-    renderChat(activeChatId);
 }
 
 

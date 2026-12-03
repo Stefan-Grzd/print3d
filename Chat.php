@@ -41,26 +41,27 @@ $users = $stmt->fetchAll();
                 <input id="chat-search-input" type="search" placeholder="Suchen..." autocomplete="off">
             </label>
             <div class="chat-tabs" role="tablist" aria-label="Nachrichtenfilter">
-                <button class="chat-tab active" type="button" role="tab" aria-selected="true">Chats</button>
-                <button class="chat-tab" type="button" role="tab" aria-selected="false">Anfragen</button>
+                <button class="chat-tab active" type="button" role="tab" aria-selected="true" data-tab="chats">Chats</button>
+                <button class="chat-tab" type="button" role="tab" aria-selected="false" data-tab="requests">Anfragen</button>
             </div>
             <div class="chat-list" id="chat-list">
-                <button class="chat-contact active" type="button" data-name="Print3d Support" data-chat="support">
+                <p class="chat-empty" id="chat-empty" hidden>Keine Anfragen vorhanden.</p>
+                <button class="chat-contact" type="button" data-name="Print3d Support" data-chat="support" data-tab="chats">
                     <span class="chat-avatar">P3</span>
                     <span class="chat-contact-copy"><strong>Print3d Support</strong><span>Wie können wir helfen?</span></span>
                 </button>
-                <button class="chat-contact" type="button" data-name="Max Mustermann" data-chat="max">
+                <button class="chat-contact" type="button" data-name="Max Mustermann" data-chat="max" data-tab="chats">
                     <span class="chat-avatar">MM</span>
                     <span class="chat-contact-copy"><strong>Max Mustermann</strong><span>Deine Anfrage ist angekommen.</span></span>
                 </button>
-                <button class="chat-contact" type="button" data-name="Julia Weber" data-chat="julia">
+                <button class="chat-contact" type="button" data-name="Julia Weber" data-chat="julia" data-tab="chats">
                     <span class="chat-avatar">JW</span>
                     <span class="chat-contact-copy"><strong>Julia Weber</strong><span>Aktiv vor 10 Min.</span></span>
                 </button>
             </div>
         </aside>
 
-        <section class="chat-main">
+        <section class="chat-main" id="chat-main" hidden aria-hidden="true">
             <header class="chat-main-header">
                 <div class="chat-main-user">
                     <span class="chat-avatar" id="chat-main-avatar">P3</span>

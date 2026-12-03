@@ -106,53 +106,45 @@
     </section>
 
   <div class="container" id="content5">
-  <div class="row align-items-start">
+      <div class="subscription-grid">
+          <article class="subscription-card subscription-card--compact" aria-labelledby="subscription-standard-title">
+              <div class="subscription-card-heading">
+                  <h3 id="subscription-standard-title">Standard Abo</h3>
+              </div>
+              <ul class="subscription-features">
+                  <li>3D-Druck kaufen</li>
+                  <li>Produkte durchsuchen</li>
+                  <li>Keine Chatfunktion</li>
+              </ul>
+              <a class="subscription-button" href="mailto:info@print3d.at?subject=Abo-Anfrage%20-%20Standard%20Abo">Abonnieren</a>
+          </article>
 
-    <!-- Linke Seite: Text -->
-    <div class="col-12 col-md-6">
-      <h2>Du möchtest ein Bauteil drucken?</h2>
-      <p>Schicke uns ein Bild oder eine Skizze deines Wunsches und wir machen es möglich.</p>
-      <p>Füll das Formular auf der rechten Seite aus, oder schreibe uns direkt auf
-         <a href="mailto:info@print3d.at">info@print3d.at</a></p>
+          <article class="subscription-card subscription-card--featured" aria-labelledby="subscription-premium-title">
+              <span class="subscription-orbit" aria-hidden="true"></span>
+              <div class="subscription-card-heading">
+                  <h3 id="subscription-premium-title">Premium Member</h3>
+              </div>
+              <ul class="subscription-features">
+                  <li>Unbegrenzt viele Projekte anfragen</li>
+                  <li>5 % Rabatt auf fertige Produkte</li>
+                  <li>Höchste Priorität</li>
+                  <li>Schnelle und kostenlose Lieferung</li>
+              </ul>
+              <a class="subscription-button" href="mailto:info@print3d.at?subject=Abo-Anfrage%20-%20Premium%20Member">Abonnieren</a>
+          </article>
 
-         <div class="bild3">
-            <img src="img/bspbild3.jpg" alt="Beispielbild3" class="img-fluid mt-4" id="bspbild3">
-        </div>
-    </div>
-           <div class="col-12 col-md-6">
-             <form class="row g-3 needs-validation" novalidate id="formular">
-               <div class="mb-3">
-                <label for="formFile" class="form-label">Gib deine Datei an</label>
-                <input class="form-control" type="file" id="formFile" aria-describedby="inputGroupPrepend2" required>
-                </div>
-              <div class="row mb-3">
-                <div class="col-md-6">
-                    <label for="vorname" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="vorname" placeholder="Max" aria-describedby="inputGroupPrepend2" required>
-                </div>
-                <div class="col-md-6">
-                    <label for="nachname" class="form-label">Nachname</label>
-                    <input type="text" class="form-control" id="nachname" placeholder="Mustermann" aria-describedby="inputGroupPrepend2" required>
-                </div>
-                </div>
-                <div class="mb-3">
-                    <label for="exampleFormControlInput1" class="form-label">Telefonnummer</label>
-                    <input type="tel" class="form-control" id="exampleFormControlInput1" placeholder="+43 123 456789" aria-describedby="inputGroupPrepend2" required>
-                </div>
-                <div class="mb-3">
-                    <label for="exampleFormControlInput1" class="form-label">Email address</label>
-                    <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
-                    </div>
-                    <div class="mb-3">
-                    <label for="exampleFormControlTextarea1" class="form-label">Was hast du für ein Wunschteil?</label>
-                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-                    </div>
-                <div class="col-12">
-                    <button class="btnsubmit" type="submit">Abschicken</button>
-                </div>  
-            </form>
-        </div>
-    </div>
+          <article class="subscription-card" aria-labelledby="subscription-member-title">
+              <div class="subscription-card-heading">
+                  <h3 id="subscription-member-title">Member</h3>
+              </div>
+              <ul class="subscription-features">
+                  <li>Chatfunktion mit bis zu 5 Anfragen im Monat</li>
+                  <li>Priorisierte Anfragen</li>
+                  <li>Schnelle Lieferung</li>
+              </ul>
+              <a class="subscription-button" href="mailto:info@print3d.at?subject=Abo-Anfrage%20-%20Member">Abonnieren</a>
+          </article>
+      </div>
   </div>
         
     <?php include 'footer.php'; ?>

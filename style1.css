@@ -1095,6 +1095,252 @@ span.hier {
     font-family: "Inter", sans-serif;
 }
 
+.subscription-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.subscription-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 350px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 2rem;
+    background:
+        radial-gradient(circle at 100% 0, rgba(168, 85, 247, 0.12), transparent 13rem),
+        linear-gradient(145deg, #ffffff, #fbf8ff);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 1.5rem;
+    box-shadow: 0 1rem 2.5rem rgba(60, 35, 91, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.subscription-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 5px;
+    background: linear-gradient(90deg, #6d3fc1, #d946ef);
+    content: "";
+    opacity: 0.65;
+}
+
+.subscription-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1.25rem 3rem rgba(60, 35, 91, 0.16);
+}
+
+.subscription-card--featured {
+    border: 2px solid transparent;
+    background:
+        radial-gradient(circle at 100% 0, rgba(168, 85, 247, 0.12), transparent 13rem) padding-box,
+        linear-gradient(145deg, #ffffff, #fbf8ff) padding-box,
+        linear-gradient(110deg, #c069f6, #e9d5ff, #a855f7, #d946ef, #c069f6) border-box;
+    background-size: auto, auto, 200% auto;
+    background-repeat: no-repeat;
+    animation: premium-border-shine 8s linear infinite;
+    box-shadow: 0 1.5rem 3.5rem rgba(109, 63, 193, 0.2);
+    transform: translateY(-12px);
+}
+
+@keyframes premium-border-shine {
+    to {
+        background-position: 0 0, 0 0, 200% center;
+    }
+}
+
+.subscription-card--featured::before {
+    height: 7px;
+    opacity: 1;
+}
+
+.subscription-card--featured:hover {
+    transform: translateY(-18px);
+}
+
+.subscription-orbit {
+    position: absolute;
+    top: -2.5rem;
+    right: -2.5rem;
+    z-index: -1;
+    width: 8rem;
+    height: 8rem;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1rem rgba(168, 85, 247, 0.04), 0 0 0 2rem rgba(168, 85, 247, 0.03);
+}
+
+.subscription-card-heading {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+}
+
+.subscription-card-heading::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 3.5rem;
+    height: 3px;
+    background: linear-gradient(90deg, #6d3fc1, #d946ef);
+    border-radius: 999px;
+    content: "";
+}
+
+.subscription-card h3 {
+    margin: 0;
+    color: #38245c;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.subscription-features {
+    display: grid;
+    align-content: start;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.subscription-features li {
+    padding: 0.9rem 0;
+    color: #66577d;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(109, 63, 193, 0.12);
+}
+
+.subscription-features li:first-child {
+    padding-top: 0;
+}
+
+.subscription-features li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+#content5 .subscription-button {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    color: #6d3fc1;
+    background: rgba(139, 92, 246, 0.07);
+    border: 1px solid rgba(109, 63, 193, 0.35);
+    border-radius: 0.85rem;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#content5 .subscription-card--featured .subscription-button {
+    color: #ffffff;
+    background: linear-gradient(110deg, #6d3fc1, #a855f7 65%, #d946ef);
+    border-color: transparent;
+    box-shadow: 0 0.5rem 1.2rem rgba(109, 63, 193, 0.22);
+}
+
+#content5 .subscription-button:hover,
+#content5 .subscription-button:focus-visible {
+    color: #ffffff;
+    background: linear-gradient(110deg, #6d3fc1, #a855f7 65%, #d946ef);
+    box-shadow: 0 0.65rem 1.35rem rgba(109, 63, 193, 0.28);
+    transform: translateY(-2px);
+}
+
+[data-theme="dark"] .subscription-card {
+    background:
+        radial-gradient(circle at 100% 0, rgba(168, 85, 247, 0.16), transparent 13rem),
+        linear-gradient(145deg, #211b38, #19142b);
+    border-color: rgba(192, 38, 211, 0.3);
+    box-shadow: 0 1rem 2.5rem rgba(10, 8, 24, 0.3);
+}
+
+[data-theme="dark"] .subscription-card--featured {
+    background:
+        radial-gradient(circle at 100% 0, rgba(168, 85, 247, 0.16), transparent 13rem) padding-box,
+        linear-gradient(145deg, #211b38, #19142b) padding-box,
+        linear-gradient(110deg, #c069f6, #e9d5ff, #a855f7, #d946ef, #c069f6) border-box;
+    background-size: auto, auto, 200% auto;
+    background-repeat: no-repeat;
+}
+
+[data-theme="dark"] .subscription-card h3 {
+    color: #f4efff;
+}
+
+[data-theme="dark"] .subscription-features li {
+    color: #c8bddb;
+    border-color: rgba(200, 167, 255, 0.16);
+}
+
+[data-theme="dark"] #content5 .subscription-button {
+    color: #e6d5ff;
+    background: rgba(168, 85, 247, 0.12);
+    border-color: rgba(200, 167, 255, 0.35);
+}
+
+[data-theme="dark"] #content5 .subscription-card--featured .subscription-button,
+[data-theme="dark"] #content5 .subscription-button:hover,
+[data-theme="dark"] #content5 .subscription-button:focus-visible {
+    color: #ffffff;
+    background: linear-gradient(110deg, #6d3fc1, #a855f7 65%, #d946ef);
+    border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .subscription-card,
+    .subscription-card--featured,
+    #content5 .subscription-button {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    #content5 {
+        padding: 4rem 2rem;
+    }
+
+    .subscription-grid {
+        gap: 1rem;
+    }
+
+    .subscription-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .subscription-grid {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+
+    .subscription-card,
+    .subscription-card--featured {
+        width: min(100%, 430px);
+        min-height: 350px;
+        transform: none;
+    }
+
+    .subscription-card--featured:hover,
+    .subscription-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
 #formular {
   background-color: #ffffff;
   padding: 2rem;
@@ -4355,6 +4601,78 @@ font-weight: 700;
     .impressum-content li,
     .impressum-content dd {
         font-size: 0.98rem;
+    }
+}
+
+.datenschutz-page {
+    padding-bottom: 5rem;
+}
+
+.datenschutz-header h1 {
+    font-size: clamp(2rem, 7vw, 4.5rem);
+}
+
+.datenschutz-content .datenschutz-section {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.datenschutz-content .datenschutz-section + .datenschutz-section {
+    margin-top: 2rem;
+}
+
+.datenschutz-content .impressum-section-content {
+    flex: 1;
+}
+
+.datenschutz-content h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.35rem;
+}
+
+.datenschutz-content p {
+    margin-bottom: 0.5rem;
+}
+
+.datenschutz-content ul {
+    padding-left: 0;
+    list-style-position: inside;
+    text-align: center;
+}
+
+.datenschutz-content a {
+    color: #6d3fc1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.datenschutz-content a:hover,
+.datenschutz-content a:focus-visible {
+    color: #9c45d1;
+    text-decoration: underline;
+}
+
+[data-theme="dark"] .datenschutz-content a {
+    color: #c8a7ff;
+}
+
+[data-theme="dark"] .datenschutz-content a:hover,
+[data-theme="dark"] .datenschutz-content a:focus-visible {
+    color: #fde68a;
+}
+
+@media (max-width: 575.98px) {
+    .datenschutz-page {
+        padding-bottom: 3rem;
+    }
+
+    .datenschutz-content .datenschutz-section + .datenschutz-section {
+        margin-top: 1.5rem;
+    }
+
+    .datenschutz-content h2 {
+        font-size: 1.2rem;
     }
 }
 

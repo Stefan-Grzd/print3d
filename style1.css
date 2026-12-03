@@ -64,6 +64,7 @@ p {
     border-radius: 20px;
 }
 
+
 #nav .nav-link:hover,
 #nav .nav-link:focus {
     color: #ffffff;
@@ -4831,4 +4832,4 @@ span.footer-logo{
     .profile-card:hover {
         transform: none;
     }
-}
+}   

@@ -1,8 +1,8 @@
 <?php
-$host = '194.56.190.69:3306';
+$host = 'localhost';
 $dbname = 'print3d';
-$username = 'densteftom26';
-$password = '26-digbiz-miba';
+$username = 'root';
+$password = '';
 
 try {
     // DSN (Data Source Name) erstellen

@@ -501,6 +501,7 @@ span.hier {
     background: linear-gradient(135deg, #5b21b6, #d946ef);
     border-radius: 50%;
     font-weight: 700;
+    line-height: 1;
 }
 
 .chat-contact-copy {
@@ -557,7 +558,7 @@ span.hier {
     color: #20202a;
 }
 
-.chat-main-user span {
+.chat-main-user #chat-main-status {
     display: block;
     margin-top: 0.15rem;
     color: #32a852;
@@ -3592,7 +3593,7 @@ font-weight: 700;
 [data-theme="dark"] .site-footer-column a,
 [data-theme="dark"] .site-footer-bottom,
 [data-theme="dark"] .chat-contact-copy span,
-[data-theme="dark"] .chat-main-user span {
+[data-theme="dark"] .chat-main-user #chat-main-status {
     color: #c8bddb;
 }
 
@@ -3849,7 +3850,7 @@ font-weight: 700;
     border-color: #5c4a78;
 }
 
-[data-theme="dark"] .chat-main-user span {
+[data-theme="dark"] .chat-main-user #chat-main-status {
     color: #72d391;
 }
 

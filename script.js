@@ -350,128 +350,153 @@ if (simpleChatPage && !document.querySelector("#chatList")) {
     const chatMainAvatar = document.querySelector("#chat-main-avatar");
     const chatMainName = document.querySelector("#chat-main-name");
     const chatMainStatus = document.querySelector("#chat-main-status");
+    const chatError = document.querySelector("#chat-error");
+    const isAdmin = chatMain.dataset.isAdmin === "true";
+    const csrf = chatMain.dataset.csrf;
+    let activeConversationId = null;
+    let conversations = [];
 
-    const chats = {
-        support: {
-            name: "Print3d Support",
-            avatar: "P3",
-            status: "Online",
-            messages: [
-                ["Hallo! Schön, dass du da bist. Wie können wir dir bei deinem 3D-Druck-Projekt helfen?", false, "10:24"],
-                ["Ich möchte gerne ein individuelles Bauteil anfragen.", true, "10:26"],
-                ["Sehr gerne! Schick uns einfach deine Idee, Maße oder eine Datei. Wir melden uns so schnell wie möglich mit den nächsten Schritten.", false, "10:27"]
-            ]
-        },
-        max: {
-            name: "Max Mustermann",
-            avatar: "MM",
-            status: "Zuletzt online vor 2 Std.",
-            messages: [
-                ["Hallo, ich habe eine Frage zu meiner Anfrage.", false, "09:42"],
-                ["Gerne, worum geht es genau?", true, "09:45"]
-            ]
-        },
-        julia: {
-            name: "Julia Weber",
-            avatar: "JW",
-            status: "Online",
-            messages: [
-                ["Ist mein Bauteil schon in Bearbeitung?", false, "Gestern"],
-                ["Wir prüfen die Datei gerade und melden uns gleich bei dir.", true, "Gestern"]
-            ]
-        }
-    };
-
-    let activeChatId = null;
-
-    function renderChat(chatId) {
-        const chat = chats[chatId];
-        if (!chat) return;
-
-        activeChatId = chatId;
-        chatMain.hidden = false;
-        chatMain.setAttribute("aria-hidden", "false");
-        chatMainAvatar.textContent = chat.avatar;
-        chatMainName.textContent = chat.name;
-        chatMainStatus.textContent = chat.status;
-        chatMessages.replaceChildren();
-
-        const date = document.createElement("span");
-        date.className = "chat-date";
-        date.textContent = "Heute";
-        chatMessages.append(date);
-
-        chat.messages.forEach(([text, own, time]) => {
-            const bubble = document.createElement("div");
-            bubble.className = `chat-bubble${own ? " own" : ""}`;
-            bubble.append(document.createTextNode(text));
-
-            const timeElement = document.createElement("span");
-            timeElement.className = "chat-time";
-            timeElement.textContent = time;
-            bubble.append(timeElement);
-            chatMessages.append(bubble);
-        });
-
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+    function showChatError(message) {
+        chatError.textContent = message;
+        chatError.hidden = !message;
     }
 
-    chatForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const message = chatInput.value.trim();
-        if (!message) return;
+    async function requestChat(url, options = {}) {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok || data.error) {
+            throw new Error(data.error || "Die Chat-Anfrage ist fehlgeschlagen.");
+        }
+        return data;
+    }
 
-        const time = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-        const bubble = document.createElement("div");
-        bubble.className = "chat-bubble own";
-        bubble.append(document.createTextNode(message));
+    function createContact(conversation) {
+        const contact = document.createElement("button");
+        contact.type = "button";
+        contact.className = `chat-contact${Number(conversation.id) === Number(activeConversationId) ? " active" : ""}`;
+        contact.dataset.name = conversation.name;
+        contact.dataset.conversationId = conversation.id;
 
-        const timeElement = document.createElement("span");
-        timeElement.className = "chat-time";
-        timeElement.textContent = time;
-        bubble.append(timeElement);
-        chatMessages.append(bubble);
-        chats[activeChatId].messages.push([message, true, time]);
-        chatInput.value = "";
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    });
+        const initials = conversation.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
+        const avatar = document.createElement("span");
+        avatar.className = "chat-avatar";
+        avatar.textContent = initials || "P3";
 
-    searchInput.addEventListener("input", () => {
-        const searchTerm = searchInput.value.trim().toLowerCase();
-        document.querySelectorAll(".chat-contact").forEach((contact) => {
-            contact.hidden = !contact.dataset.name.toLowerCase().includes(searchTerm);
-        });
-    });
+        const copy = document.createElement("span");
+        copy.className = "chat-contact-copy";
+        const name = document.createElement("strong");
+        name.textContent = conversation.name;
+        const preview = document.createElement("span");
+        preview.textContent = conversation.preview || "Noch keine Nachrichten";
+        copy.append(name, preview);
+        contact.append(avatar, copy);
+        contact.addEventListener("click", () => selectConversation(conversation));
+        return contact;
+    }
 
-    document.querySelectorAll(".chat-contact").forEach((contact) => {
-        contact.addEventListener("click", () => {
-            document.querySelector(".chat-contact.active")?.classList.remove("active");
-            contact.classList.add("active");
-            renderChat(contact.dataset.chat);
-        });
-    });
+    async function loadConversations() {
+        try {
+            conversations = await requestChat("chat_api.php?action=conversations");
+            chatList.replaceChildren();
+            const visibleConversations = conversations.filter((conversation) => (
+                conversation.name.toLowerCase().includes(searchInput.value.trim().toLowerCase())
+            ));
 
-    document.querySelectorAll(".chat-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-            document.querySelector(".chat-tab.active")?.classList.remove("active");
-            document.querySelector(".chat-tab[aria-selected='true']")?.setAttribute("aria-selected", "false");
-            tab.classList.add("active");
-            tab.setAttribute("aria-selected", "true");
+            if (visibleConversations.length === 0) {
+                emptyState.textContent = isAdmin
+                    ? "Noch keine Chats vorhanden."
+                    : "Noch keine Nachrichten. Schreib dem Print3d Support.";
+                emptyState.hidden = false;
+                chatList.appendChild(emptyState);
+            } else {
+                emptyState.hidden = true;
+                visibleConversations.forEach((conversation) => {
+                    chatList.appendChild(createContact(conversation));
+                });
+            }
 
-            const isRequestsTab = tab.dataset.tab === "requests";
-            document.querySelectorAll(".chat-contact").forEach((contact) => {
-                contact.hidden = isRequestsTab;
-            });
-            emptyState.hidden = !isRequestsTab;
-            chatList.classList.toggle("is-empty", isRequestsTab);
-            if (isRequestsTab) {
+            if (activeConversationId && !conversations.some((conversation) => Number(conversation.id) === Number(activeConversationId))) {
+                activeConversationId = null;
                 chatMain.hidden = true;
                 chatMain.setAttribute("aria-hidden", "true");
-                document.querySelector(".chat-contact.active")?.classList.remove("active");
             }
-        });
+        } catch (error) {
+            emptyState.textContent = error.message;
+            emptyState.hidden = false;
+            chatList.replaceChildren(emptyState);
+        }
+    }
+
+    async function loadMessages() {
+        if (!activeConversationId) return;
+        try {
+            const messages = await requestChat(`chat_api.php?action=messages&conversation_id=${encodeURIComponent(activeConversationId)}`);
+            chatMessages.replaceChildren();
+            messages.forEach((message) => {
+                const bubble = document.createElement("div");
+                bubble.className = `chat-bubble${message.is_own ? " own" : ""}`;
+                bubble.append(document.createTextNode(message.nachricht));
+
+                const time = document.createElement("span");
+                time.className = "chat-time";
+                time.textContent = `${message.sender_name} · ${message.time_label}`;
+                bubble.append(time);
+                chatMessages.append(bubble);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            showChatError("");
+        } catch (error) {
+            showChatError(error.message);
+        }
+    }
+
+    async function selectConversation(conversation) {
+        activeConversationId = conversation.id;
+        chatMain.hidden = false;
+        chatMain.setAttribute("aria-hidden", "false");
+        chatMainAvatar.textContent = conversation.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase() || "P3";
+        chatMainName.textContent = conversation.name;
+        chatMainStatus.textContent = isAdmin ? "Kundenchat" : "Print3d Support";
+        chatInput.disabled = false;
+        showChatError("");
+        await loadMessages();
+        await loadConversations();
+    }
+
+    chatForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message || !activeConversationId) return;
+
+        chatInput.disabled = true;
+        try {
+            await requestChat("chat_api.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams({
+                    action: "send",
+                    conversation_id: activeConversationId,
+                    message,
+                    csrf
+                })
+            });
+            chatInput.value = "";
+            await Promise.all([loadMessages(), loadConversations()]);
+        } catch (error) {
+            showChatError(error.message);
+        } finally {
+            chatInput.disabled = false;
+            chatInput.focus();
+        }
     });
 
+    searchInput.addEventListener("input", loadConversations);
+    chatInput.disabled = true;
+    loadConversations();
+    window.setInterval(() => {
+        loadConversations();
+        loadMessages();
+    }, 5000);
 }
 
 

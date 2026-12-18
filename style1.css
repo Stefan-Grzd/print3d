@@ -583,6 +583,7 @@ span.hier {
 }
 
 .chat-bubble {
+    align-self: flex-start;
     max-width: min(75%, 30rem);
     padding: 0.75rem 1rem;
     color: #ffffff;

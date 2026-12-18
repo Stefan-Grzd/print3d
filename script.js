@@ -434,7 +434,7 @@ if (simpleChatPage && !document.querySelector("#chatList")) {
             chatMessages.replaceChildren();
             messages.forEach((message) => {
                 const bubble = document.createElement("div");
-                bubble.className = `chat-bubble${message.is_own ? " own" : ""}`;
+                bubble.className = `chat-bubble${message.is_own ? "" : " own"}`;
                 bubble.append(document.createTextNode(message.nachricht));
 
                 const time = document.createElement("span");
